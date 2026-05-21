@@ -1,0 +1,17 @@
+[package]
+name = "core-engine"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2.84"
+console_error_panic_hook = { version = "0.1.7", optional = true }
+
+# Used for 3D processing and linear algebra
+nalgebra = "0.32"
+
+[features]
+default = ["console_error_panic_hook"]

@@ -1,0 +1,68 @@
+:root {
+  --color-bg: #0a0a0c;
+  --color-surface: #1a1a24;
+  --color-surface-glass: rgba(26, 26, 36, 0.6);
+  --color-primary: #00e5ff;
+  --color-primary-glow: rgba(0, 229, 255, 0.4);
+  --color-secondary: #7e57c2;
+  --color-text: #ffffff;
+  --color-text-muted: #a0a0b0;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-error: #ff5252;
+  --color-success: #69f0ae;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --shadow-glow: 0 0 20px var(--color-primary-glow);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  font-family: "Inter", sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  min-height: 100dvh; /* For mobile browsers */
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* App-like feel, no global scroll */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+/* Utility for glassmorphism */
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-glass);
+}
