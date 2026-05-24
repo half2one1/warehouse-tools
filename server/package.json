@@ -2,6 +2,9 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
+  "engines": {
+    "node": "20"
+  },
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -11,9 +14,12 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "core-engine": "file:../core-engine/pkg-node",
+    "adm-zip": "^0.5.17",
+    "axios": "^1.16.1",
+    "core-engine": "file:core-engine/pkg-node",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "form-data": "^4.0.5",
     "multer": "^2.1.1"
   }
 }

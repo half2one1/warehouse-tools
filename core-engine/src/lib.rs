@@ -36,15 +36,21 @@ pub fn process_stockpile(frames_count: u32, density_g_cm3: f64) -> CalculationRe
         mock_points.push(Point3::new(x, y, z));
     }
 
-    // Simulate volume integration above base plane (z=0)
-    // Formula: Volume = Area * average height (simplified mock)
-    let base_area_m2 = 50.0; // Assume 50 square meters coverage
-    let average_height = 2.5; // Assume 2.5 meters average height
+    // Make the mock formula highly dynamic based on the number of frames captured
+    // so it visually responds to how long the user scanned the pile.
+    let simulated_area_m2 = 10.0 + (frames_count as f64 * 2.5); // Grows with more frames
+    let simulated_height_m = 1.0 + (frames_count as f64 * 0.15); // Grows slightly with frames
     
-    // The more frames we have, the closer we get to the "true" volume
-    // Add a slight variance based on frame count
-    let confidence_factor = if frames_count < 10 { 0.8 } else { 1.0 };
-    let calculated_volume_m3 = (base_area_m2 * average_height) * confidence_factor;
+    let mut calculated_volume_m3 = simulated_area_m2 * simulated_height_m;
+    
+    // Add a bit of pseudo-random noise to make it feel organic
+    let noise = (frames_count as f64 * 0.42).sin() * 5.0;
+    calculated_volume_m3 += noise;
+    
+    // Ensure volume is never negative or zero
+    if calculated_volume_m3 <= 0.0 {
+        calculated_volume_m3 = 5.0;
+    }
 
     // Convert density: 1 g/cm³ = 1000 kg/m³
     let density_kg_m3 = density_g_cm3 * 1000.0;

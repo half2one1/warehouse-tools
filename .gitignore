@@ -28,3 +28,6 @@ core-engine/target
 core-engine/pkg*
 server/node_modules
 .DS_Store
+all.zip
+server.cert
+server.key
